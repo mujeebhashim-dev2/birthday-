@@ -1,0 +1,372 @@
+/* =====================================================
+   LoveButton — Mobile-First Responsive Styles
+   ===================================================== */
+
+/* ── Intro stage: full-screen centred container ──── */
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a0010 0%, #0d0006 100%);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+/* Root inside intro-stage */
+.lb-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Full-page particle canvas */
+.lb-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Shared centred column helper */
+.lb-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ── Glow rings ─────────────────────────────────── */
+.lb-glow-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 77, 109, 0.6);
+  pointer-events: none;
+}
+.lb-glow-ring.r1 { width: 180px; height: 180px; }
+.lb-glow-ring.r2 { width: 260px; height: 260px; }
+.lb-glow-ring.r3 { width: 360px; height: 360px; }
+
+/* ── Main Click Button ──────────────────────────── */
+.lb-btn {
+  position: relative;
+  width: clamp(140px, 45vw, 200px);
+  height: clamp(140px, 45vw, 200px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 55%, #ff758f 100%);
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 0 35px rgba(255, 77, 109, 0.6),
+    0 0 70px rgba(255, 77, 109, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 60;
+}
+
+.lb-btn-icon {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+  line-height: 1;
+}
+
+.lb-btn-text {
+  font-family: 'Quicksand', 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Shimmer sweep across button */
+.lb-btn-shimmer {
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.22), transparent);
+  transform: skewX(-20deg);
+  animation: lb-shimmer-sweep 3s infinite;
+  pointer-events: none;
+}
+@keyframes lb-shimmer-sweep {
+  0%   { left: -60%; }
+  60%  { left: 130%; }
+  100% { left: 130%; }
+}
+
+/* ── Click ripple ───────────────────────────────── */
+.lb-ripple {
+  position: absolute;
+  width: clamp(140px, 45vw, 200px);
+  height: clamp(140px, 45vw, 200px);
+  border-radius: 50%;
+  background: rgba(255, 77, 109, 0.35);
+  pointer-events: none;
+  z-index: 55;
+}
+
+/* ── Loading panel ──────────────────────────────── */
+.lb-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(90vw, 340px);
+  padding: clamp(20px, 5vw, 40px) clamp(18px, 6vw, 50px);
+  background: rgba(20, 0, 10, 0.85);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255, 77, 109, 0.15);
+}
+
+.lb-loader-heart {
+  font-size: clamp(2.2rem, 8vw, 3.5rem);
+  filter: drop-shadow(0 0 16px #ff4d6d);
+}
+
+.lb-loader-label {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 3.5vw, 1.35rem);
+  font-weight: bold;
+  color: #ffb3c1;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Progress track */
+.lb-progress-track {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  background: rgba(255, 77, 109, 0.12);
+  border-radius: 30px;
+  overflow: visible;
+  border: 1px solid rgba(255, 77, 109, 0.25);
+}
+
+.lb-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff758f 0%, #ff4d6d 50%, #c9184a 100%);
+  border-radius: 30px;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.7);
+  transition: width 0.08s linear;
+  min-width: 0;
+}
+
+.lb-progress-heart {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  filter: drop-shadow(0 0 8px #ff4d6d);
+  animation: lb-heartbeat 0.8s infinite ease-in-out;
+}
+@keyframes lb-heartbeat {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50%       { transform: translateY(-50%) scale(1.25); }
+}
+
+.lb-loader-msg {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  font-weight: bold;
+  color: #ffb3c1;
+  text-align: center;
+}
+
+.lb-loader-pct {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, #ff4d6d, #ffd166, #ff4d6d);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: lb-shine 2s linear infinite;
+}
+@keyframes lb-shine { to { background-position: 200% center; } }
+
+/* ── Big heart reveal ───────────────────────────── */
+.lb-big-heart-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 70;
+}
+
+.lb-big-heart {
+  width: clamp(180px, 50vw, 260px);
+  height: clamp(180px, 50vw, 260px);
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 80px rgba(255, 77, 109, 0.4), 0 0 160px rgba(255, 77, 109, 0.2);
+}
+
+.lb-heart-emoji {
+  font-size: clamp(5rem, 18vw, 9rem);
+  filter: drop-shadow(0 0 30px #ff4d6d);
+}
+
+/* ── Final reveal card ──────────────────────────── */
+.lb-final-card {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(92vw, 560px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(18px, 5vw, 36px) clamp(16px, 5vw, 32px);
+  text-align: center;
+  z-index: 80;
+  border-radius: 24px 24px 0 0;
+  background: rgba(20, 0, 12, 0.92);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  border-bottom: none;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 -20px 60px rgba(255, 77, 109, 0.2);
+
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: #ff4d6d transparent;
+}
+.lb-final-card::-webkit-scrollbar { width: 4px; }
+.lb-final-card::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 4px; }
+
+.lb-final-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.2rem, 9vw, 5rem);
+  background: linear-gradient(135deg, #ff4d6d 0%, #ffd166 50%, #ff758f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.lb-final-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.1rem, 4vw, 1.8rem);
+  color: #d4af37;
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.6);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.lb-final-poem {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(0.9rem, 3vw, 1.2rem);
+  color: rgba(255, 179, 193, 0.9);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.lb-final-hearts {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* Continue button inside card */
+.lb-final-card .start-btn {
+  font-size: clamp(0.85rem, 3vw, 1rem);
+  padding: clamp(10px, 2.5vw, 14px) clamp(20px, 5vw, 32px);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 77, 109, 0.5);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Quicksand', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ── Floating I Love You messages ───────────────── */
+.lb-float-msg {
+  position: fixed;
+  pointer-events: none;
+  z-index: 65;
+  font-weight: bold;
+  white-space: nowrap;
+  line-height: 1;
+  /* Clamp font-size so they don't overflow on small screens */
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Mobile: ≤ 480px ────────────────────────────── */
+@media (max-width: 480px) {
+  .lb-glow-ring.r1 { width: 150px; height: 150px; }
+  .lb-glow-ring.r2 { width: 210px; height: 210px; }
+  .lb-glow-ring.r3 { width: 290px; height: 290px; }
+
+  .lb-final-card {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .lb-float-msg {
+    font-size: clamp(0.65rem, 2.5vw, 0.9rem) !important;
+  }
+}
+
+/* ── Very small screens: ≤ 360px ────────────────── */
+@media (max-width: 360px) {
+  .lb-glow-ring.r1 { width: 120px; height: 120px; }
+  .lb-glow-ring.r2 { width: 170px; height: 170px; }
+  .lb-glow-ring.r3 { width: 230px; height: 230px; }
+
+  .lb-loader {
+    gap: 10px;
+  }
+}
+
+/* ── Intro stage centering in App context ────────── */
+.app-container .intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}

@@ -1,0 +1,766 @@
+/* =====================================================
+   Text & Element Animation Library
+   25 reusable animation classes + keyframes
+   ===================================================== */
+
+/* ── 1. Float ───────────────────────────────────────── */
+.anim-float {
+  animation: kf-float 4s ease-in-out infinite;
+}
+@keyframes kf-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+/* ── 2. Fade ────────────────────────────────────────── */
+.anim-fade {
+  animation: kf-fade 3s ease-in-out infinite;
+}
+@keyframes kf-fade {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* ── 3. Heartbeat ───────────────────────────────────── */
+.anim-heartbeat {
+  animation: kf-heartbeat 1.2s ease-in-out infinite;
+}
+@keyframes kf-heartbeat {
+  0%  { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.2); }
+  70% { transform: scale(1); }
+}
+
+/* ── 4. Glow ────────────────────────────────────────── */
+.anim-glow {
+  animation: kf-glow 2.5s ease-in-out infinite;
+}
+@keyframes kf-glow {
+  0%, 100% { text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 40px #ff4d6d; }
+  50%       { text-shadow: 0 0 20px #ffd166, 0 0 50px #ffd166, 0 0 80px #ffd166; }
+}
+
+/* ── 5. Pulse ───────────────────────────────────────── */
+.anim-pulse {
+  animation: kf-pulse 1.5s ease-in-out infinite;
+}
+@keyframes kf-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.08); opacity: 0.85; }
+}
+
+/* ── 6. Neon ────────────────────────────────────────── */
+.anim-neon {
+  animation: kf-neon 1.8s ease-in-out infinite;
+  color: #ff4d6d;
+}
+@keyframes kf-neon {
+  0%, 100% {
+    text-shadow:
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 20px #ff4d6d,
+      0 0 40px #ff4d6d,
+      0 0 80px #ff4d6d;
+  }
+  50% {
+    text-shadow:
+      0 0 2px #fff,
+      0 0 5px #c77dff,
+      0 0 10px #c77dff,
+      0 0 20px #c77dff;
+  }
+}
+
+/* ── 7. Rainbow ─────────────────────────────────────── */
+.anim-rainbow {
+  background: linear-gradient(90deg, #ff4d6d, #ffd166, #06d6a0, #118ab2, #c77dff, #ff4d6d);
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: kf-rainbow 4s linear infinite;
+}
+@keyframes kf-rainbow {
+  0%   { background-position: 0% center; }
+  100% { background-position: 300% center; }
+}
+
+/* ── 8. Firework burst (scale + fade) ───────────────── */
+.anim-firework {
+  animation: kf-firework 1s ease-out forwards;
+}
+@keyframes kf-firework {
+  0%   { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  50%  { transform: scale(1.4) rotate(180deg); opacity: 1; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+/* ── 9. Sparkle ─────────────────────────────────────── */
+.anim-sparkle {
+  animation: kf-sparkle 1.5s ease-in-out infinite;
+}
+@keyframes kf-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+  25%       { transform: scale(1.2) rotate(10deg); filter: brightness(1.8); }
+  75%       { transform: scale(0.9) rotate(-10deg); filter: brightness(1.4); }
+}
+
+/* ── 10. Butterfly entrance ─────────────────────────── */
+.anim-butterfly {
+  animation: kf-butterfly 3s ease-in-out infinite;
+}
+@keyframes kf-butterfly {
+  0%   { transform: translate(-100vw, 0) rotate(-20deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(100vw, -40px) rotate(20deg); opacity: 0; }
+}
+
+/* ── 11. Rose fall ──────────────────────────────────── */
+.anim-rose-fall {
+  animation: kf-rose-fall linear infinite;
+}
+@keyframes kf-rose-fall {
+  0%   { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+}
+
+/* ── 12. Glitter ────────────────────────────────────── */
+.anim-glitter {
+  animation: kf-glitter 0.8s ease-in-out infinite alternate;
+}
+@keyframes kf-glitter {
+  0%   { opacity: 0.2; transform: scale(0.8); filter: brightness(0.8); }
+  100% { opacity: 1;   transform: scale(1.3); filter: brightness(2.5); }
+}
+
+/* ── 13. Magic dust ─────────────────────────────────── */
+.anim-magic {
+  animation: kf-magic 2s ease-in-out infinite;
+}
+@keyframes kf-magic {
+  0%   { transform: translateY(0) scale(1); opacity: 1; filter: hue-rotate(0deg); }
+  50%  { transform: translateY(-20px) scale(1.1); opacity: 0.7; filter: hue-rotate(180deg); }
+  100% { transform: translateY(0) scale(1); opacity: 1; filter: hue-rotate(360deg); }
+}
+
+/* ── 14. Smoke reveal ───────────────────────────────── */
+.anim-smoke {
+  animation: kf-smoke 2.5s ease-out forwards;
+}
+@keyframes kf-smoke {
+  0%   { opacity: 0; filter: blur(20px); transform: scale(1.3) translateY(20px); }
+  100% { opacity: 1; filter: blur(0);    transform: scale(1) translateY(0); }
+}
+
+/* ── 15. Cloud float ────────────────────────────────── */
+.anim-cloud {
+  animation: kf-cloud 6s ease-in-out infinite;
+}
+@keyframes kf-cloud {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  33%       { transform: translateX(12px) translateY(-8px); }
+  66%       { transform: translateX(-8px) translateY(5px); }
+}
+
+/* ── 16. Rotating star ──────────────────────────────── */
+.anim-rotating-star {
+  animation: kf-rotating-star 3s linear infinite;
+}
+@keyframes kf-rotating-star {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ── 17. Twinkle ────────────────────────────────────── */
+.anim-twinkle {
+  animation: kf-twinkle 1.5s ease-in-out infinite;
+}
+@keyframes kf-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.1; transform: scale(0.6); }
+}
+
+/* ── 18. Zoom ───────────────────────────────────────── */
+.anim-zoom {
+  animation: kf-zoom 2s ease-in-out infinite;
+}
+@keyframes kf-zoom {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+/* ── 19. Flip ───────────────────────────────────────── */
+.anim-flip {
+  animation: kf-flip 3s ease-in-out infinite;
+}
+@keyframes kf-flip {
+  0%, 100% { transform: perspective(400px) rotateY(0deg); }
+  50%       { transform: perspective(400px) rotateY(180deg); }
+}
+
+/* ── 20. Bounce ─────────────────────────────────────── */
+.anim-bounce {
+  animation: kf-bounce 1s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+@keyframes kf-bounce {
+  0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+  50%       { transform: translateY(-20px); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+}
+
+/* ── 21. Typewriter ─────────────────────────────────── */
+.anim-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #ff4d6d;
+  animation: kf-typewriter 3s steps(30, end) forwards, kf-blink 0.8s step-end infinite;
+}
+@keyframes kf-typewriter { from { width: 0; } to { width: 100%; } }
+@keyframes kf-blink { 0%, 100% { border-color: #ff4d6d; } 50% { border-color: transparent; } }
+
+/* ── 22. Wave ───────────────────────────────────────── */
+.anim-wave span {
+  display: inline-block;
+  animation: kf-wave 1.5s ease-in-out infinite;
+}
+.anim-wave span:nth-child(1)  { animation-delay: 0.0s; }
+.anim-wave span:nth-child(2)  { animation-delay: 0.1s; }
+.anim-wave span:nth-child(3)  { animation-delay: 0.2s; }
+.anim-wave span:nth-child(4)  { animation-delay: 0.3s; }
+.anim-wave span:nth-child(5)  { animation-delay: 0.4s; }
+.anim-wave span:nth-child(6)  { animation-delay: 0.5s; }
+.anim-wave span:nth-child(7)  { animation-delay: 0.6s; }
+.anim-wave span:nth-child(8)  { animation-delay: 0.7s; }
+.anim-wave span:nth-child(9)  { animation-delay: 0.8s; }
+.anim-wave span:nth-child(10) { animation-delay: 0.9s; }
+@keyframes kf-wave {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ── 23. Blur reveal ────────────────────────────────── */
+.anim-blur-reveal {
+  animation: kf-blur-reveal 1.5s ease-out forwards;
+}
+@keyframes kf-blur-reveal {
+  0%   { filter: blur(12px); opacity: 0; transform: scale(0.95); }
+  100% { filter: blur(0);    opacity: 1; transform: scale(1); }
+}
+
+/* ── 24. Golden shine ───────────────────────────────── */
+.anim-golden-shine {
+  background: linear-gradient(90deg, #b8860b, #ffd700, #daa520, #ffd700, #b8860b);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: kf-golden-shine 2.5s linear infinite;
+}
+@keyframes kf-golden-shine {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── 25. Diamond sparkle ────────────────────────────── */
+.anim-diamond {
+  animation: kf-diamond 2s ease-in-out infinite;
+}
+@keyframes kf-diamond {
+  0%   { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #c77dff); transform: scale(1) rotate(0deg); }
+  25%  { filter: drop-shadow(0 0 12px #fff) drop-shadow(0 0 24px #4cc9f0); transform: scale(1.2) rotate(15deg); }
+  50%  { filter: drop-shadow(0 0 20px #fff) drop-shadow(0 0 40px #ffd700); transform: scale(1.1) rotate(0deg); }
+  75%  { filter: drop-shadow(0 0 12px #fff) drop-shadow(0 0 24px #ff4d6d); transform: scale(1.15) rotate(-15deg); }
+  100% { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #c77dff); transform: scale(1) rotate(0deg); }
+}
+
+/* ====================================================
+   Aurora Sky Background
+   ==================================================== */
+.sky-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0a0015 0%, #0d0020 40%, #1a0030 70%, #2d0040 100%);
+  overflow: hidden;
+}
+
+.aurora-band {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 200px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: kf-aurora 12s ease-in-out infinite alternate;
+}
+.aurora-band.a1 {
+  top: 5%;
+  background: linear-gradient(90deg, transparent, #00ff88, #00ffcc, transparent);
+  animation-duration: 14s;
+  animation-delay: 0s;
+}
+.aurora-band.a2 {
+  top: 12%;
+  background: linear-gradient(90deg, transparent, #c77dff, #7b2fff, transparent);
+  animation-duration: 18s;
+  animation-delay: -3s;
+  opacity: 0.25;
+}
+.aurora-band.a3 {
+  top: 20%;
+  background: linear-gradient(90deg, transparent, #4cc9f0, #0077ff, transparent);
+  animation-duration: 22s;
+  animation-delay: -6s;
+  opacity: 0.2;
+}
+@keyframes kf-aurora {
+  0%   { transform: translateX(-15%) scaleY(0.8); }
+  50%  { transform: translateX(15%) scaleY(1.4); opacity: 0.45; }
+  100% { transform: translateX(-10%) scaleY(0.9); }
+}
+
+/* ====================================================
+   Romantic Garden
+   ==================================================== */
+.garden-section {
+  position: relative;
+  min-height: 80vh;
+  background: linear-gradient(180deg, #1a0a2e 0%, #2d1b4e 30%, #1a3a2a 70%, #0d2016 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px 80px;
+}
+
+.cherry-tree {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+}
+.cherry-tree.left  { left: 0; }
+.cherry-tree.right { right: 0; transform: scaleX(-1); }
+
+.garden-petal {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: kf-rose-fall linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ====================================================
+   Proposal Scene
+   ==================================================== */
+.proposal-section {
+  position: relative;
+  min-height: 80vh;
+  background: radial-gradient(ellipse at center, #1a0020 0%, #080010 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+.ring-box-wrapper {
+  perspective: 800px;
+  cursor: pointer;
+  user-select: none;
+}
+.ring-box {
+  width: clamp(120px, 30vw, 180px);
+  height: clamp(100px, 25vw, 160px);
+  background: linear-gradient(135deg, #4a0080, #7b2fff, #c77dff);
+  border-radius: 12px;
+  position: relative;
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 40px rgba(199,119,255,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring-box-lid {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 45%;
+  background: linear-gradient(135deg, #6a00b8, #9c40ff);
+  border-radius: 12px 12px 0 0;
+  transform-origin: top center;
+  transition: transform 0.8s cubic-bezier(0.23,1,0.32,1);
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring-box-lid.open {
+  transform: rotateX(-130deg);
+}
+.ring-box-ribbon {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  width: 6px;
+  background: linear-gradient(180deg, #ffd700, #daa520);
+}
+.ring-box-ribbon-h {
+  position: absolute;
+  top: 42%;
+  left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ffd700, #daa520);
+}
+.ring-box-bow {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+}
+
+/* ====================================================
+   Love Timeline
+   ==================================================== */
+.timeline-section {
+  position: relative;
+  min-height: 80vh;
+  background: linear-gradient(180deg, #1a0020 0%, #2d0040 50%, #1a0020 100%);
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 100px;
+  bottom: 60px;
+  width: 3px;
+  background: linear-gradient(180deg, #ff4d6d, #c77dff, #ffd700, #ff4d6d);
+  transform: translateX(-50%);
+  animation: kf-timeline-glow 3s ease-in-out infinite;
+}
+@keyframes kf-timeline-glow {
+  0%, 100% { box-shadow: 0 0 8px #ff4d6d; }
+  50%       { box-shadow: 0 0 20px #c77dff; }
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff4d6d;
+  box-shadow: 0 0 12px #ff4d6d, 0 0 24px #ff4d6d;
+  animation: kf-heartbeat 1.2s ease-in-out infinite;
+}
+
+.timeline-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,77,109,0.2);
+  border-radius: 16px;
+  padding: 20px 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  max-width: 280px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ====================================================
+   Surprise Gifts
+   ==================================================== */
+.gifts-section {
+  position: relative;
+  min-height: 60vh;
+  background: linear-gradient(135deg, #1a0020 0%, #0d001a 100%);
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-box {
+  width: clamp(100px, 25vw, 140px);
+  height: clamp(100px, 25vw, 140px);
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
+}
+.gift-box:hover { animation: kf-gift-shake 0.5s ease-in-out; }
+@keyframes kf-gift-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-5deg); }
+  40%       { transform: rotate(5deg); }
+  60%       { transform: rotate(-3deg); }
+  80%       { transform: rotate(3deg); }
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  width: 8px;
+  background: linear-gradient(180deg, #ffd700, #daa520);
+  pointer-events: none;
+}
+.gift-ribbon-h {
+  position: absolute;
+  left: 0; right: 0;
+  top: 40%;
+  height: 8px;
+  background: linear-gradient(90deg, #ffd700, #daa520);
+  pointer-events: none;
+}
+.gift-bow {
+  position: absolute;
+  top: 28%;
+  font-size: 1.8rem;
+  pointer-events: none;
+}
+
+/* ====================================================
+   Couple Animation
+   ==================================================== */
+.couple-section {
+  position: relative;
+  min-height: 70vh;
+  background: linear-gradient(180deg, #040012 0%, #0a0025 50%, #15003a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 20px;
+}
+
+.scene-container {
+  position: relative;
+  width: min(100%, 600px);
+  height: 300px;
+  margin: 30px auto;
+}
+
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 8px #ffd700, 0 0 16px #ffd700;
+  animation: kf-firefly ease-in-out infinite;
+}
+@keyframes kf-firefly {
+  0%, 100% { opacity: 0.2; transform: translate(0,0); }
+  25%       { opacity: 1;   transform: translate(20px, -15px); }
+  50%       { opacity: 0.6; transform: translate(-10px, -25px); }
+  75%       { opacity: 1;   transform: translate(15px, -10px); }
+}
+
+.scene-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+.scene-dot.active {
+  background: #ff4d6d;
+  border-color: rgba(255,77,109,0.5);
+  box-shadow: 0 0 12px #ff4d6d;
+}
+
+/* ====================================================
+   Grand Finale
+   ==================================================== */
+.finale-section {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center bottom, #4a0025 0%, #200010 50%, #080005 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 20px;
+  box-shadow: inset 0 0 80px rgba(255, 77, 109, 0.35);
+}
+
+.finale-btn {
+  position: relative;
+  padding: clamp(18px,4vw,24px) clamp(36px,8vw,60px);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c9184a 0%, #ff4d6d 50%, #ff8fa3 100%);
+  border: 3px solid #ffd700;
+  color: #fff;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 
+    0 0 35px #ff4d6d,
+    0 0 70px rgba(255, 77, 109, 0.5),
+    0 0 20px #ffd700;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  animation: kf-pulse 1.8s ease-in-out infinite;
+  overflow: hidden;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.4);
+}
+.finale-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 50%; height: 200%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  animation: lb-shimmer-sweep 2.5s infinite;
+}
+
+.finale-poem-card {
+  max-width: min(90vw, 600px);
+  padding: clamp(24px,5vw,48px);
+  background: rgba(10,0,15,0.85);
+  border: 1px solid rgba(255,77,109,0.3);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  text-align: center;
+  box-shadow: 0 0 60px rgba(255,77,109,0.2), 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* ====================================================
+   Floating Decorations Layer
+   ==================================================== */
+.floating-deco-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.fdeco-item {
+  position: absolute;
+  animation: kf-rose-fall linear infinite;
+  opacity: 0.8;
+  user-select: none;
+}
+
+/* ====================================================
+   Section heading shared styles
+   ==================================================== */
+.section-title-fancy {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.1;
+}
+
+.section-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  text-align: center;
+  color: rgba(255,179,193,0.8);
+  margin-bottom: 50px;
+  max-width: 600px;
+}
+
+/* ====================================================
+   Sky: Stars
+   ==================================================== */
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ====================================================
+   Sky: Shooting star
+   ==================================================== */
+.shooting-star {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+  animation: kf-shoot linear infinite;
+}
+@keyframes kf-shoot {
+  0%   { transform: translateX(-200px) translateY(0) rotate(-30deg); opacity: 0; width: 0; }
+  5%   { opacity: 1; width: 120px; }
+  60%  { opacity: 0.5; width: 200px; }
+  100% { transform: translateX(calc(100vw + 200px)) translateY(80px) rotate(-30deg); opacity: 0; width: 60px; }
+}
+
+/* ====================================================
+   Sky: Moon
+   ==================================================== */
+.sky-moon {
+  position: absolute;
+  top: 40px;
+  right: clamp(20px, 5vw, 80px);
+  width: clamp(60px, 15vw, 120px);
+  height: clamp(60px, 15vw, 120px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffde7, #ffd54f);
+  box-shadow:
+    0 0 40px rgba(255,213,79,0.6),
+    0 0 80px rgba(255,213,79,0.3),
+    0 0 120px rgba(255,213,79,0.15);
+  animation: kf-pulse 4s ease-in-out infinite;
+}
+
+/* ====================================================
+   Lanterns
+   ==================================================== */
+.lantern {
+  position: absolute;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  animation: kf-lantern-rise linear infinite;
+  filter: drop-shadow(0 0 12px rgba(255,160,0,0.8));
+}
+@keyframes kf-lantern-rise {
+  0%   { transform: translateY(0) translateX(0) rotate(-3deg); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 0.6; }
+  100% { transform: translateY(-110vh) translateX(30px) rotate(3deg); opacity: 0; }
+}
+
+/* ====================================================
+   Responsive overrides
+   ==================================================== */
+@media (max-width: 768px) {
+  .timeline-line { left: 24px; }
+  .timeline-dot  { left: 24px; }
+
+  .timeline-card { max-width: 100%; }
+
+  .couple-section { padding: 40px 12px; }
+  .scene-container { height: 220px; }
+}
+
+@media (max-width: 480px) {
+  .section-title-fancy { font-size: clamp(2rem, 10vw, 3rem); }
+  .garden-section { padding: 40px 12px 60px; }
+  .proposal-section { padding: 40px 12px; }
+  .gifts-section { padding: 40px 12px; }
+  .finale-section { padding: 40px 12px; }
+}
